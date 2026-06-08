@@ -1,0 +1,32 @@
+{
+  "projects": [
+    {
+      "name": "Pulse Redesign",
+      "owner": "Mona",
+      "status": "On Track",
+      "recentActivity": "Design review completed and implementation started.",
+      "priority": "High"
+    },
+    {
+      "name": "Data Sync",
+      "owner": "Jordan",
+      "status": "At Risk",
+      "recentActivity": "API latency issues require investigation.",
+      "priority": "Critical"
+    },
+    {
+      "name": "Launch Analytics",
+      "owner": "Taylor",
+      "status": "Behind Schedule",
+      "recentActivity": "Testing delayed by environment setup.",
+      "priority": "Medium"
+    },
+    {
+      "name": "Customer Insights",
+      "owner": "Priya",
+      "status": "On Track",
+      "recentActivity": "Research findings integrated into the roadmap.",
+      "priority": "High"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Project Pulse</p>
+          <h1>Project Pulse</h1>
+          <p class="intro">Track active project status, team progress, and recent activity in one polished dashboard.</p>
+        </div>
+        <div class="status-pill">Live update</div>
+      </header>
+
+      <section class="overview-cards" aria-label="Project overview metrics">
+        <article class="metric-card">
+          <h2>8 Projects</h2>
+          <p>Active initiatives across the product portfolio.</p>
+        </article>
+        <article class="metric-card">
+          <h2>92% On Track</h2>
+          <p>Projects currently meeting their milestones.</p>
+        </article>
+        <article class="metric-card">
+          <h2>3 High Risks</h2>
+          <p>Projects flagged for review this week.</p>
+        </article>
+      </section>
+
+      <section class="projects-section">
+        <div class="section-heading">
+          <h2>Current projects</h2>
+          <p>Visible project cards are rendered from the projects data source.</p>
+        </div>
+        <div id="projects" class="projects-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script>
+      async function renderProjects() {
+        try {
+          const response = await fetch('project-data.json');
+          const projectData = await response.json();
+          const projectsContainer = document.getElementById('projects');
+
+          if (!projectData.projects || !projectData.projects.length) {
+            projectsContainer.innerHTML = '<p class="empty-state">No projects available.</p>';
+            return;
+          }
+
+          projectsContainer.innerHTML = projectData.projects
+            .map(project => `
+              <article class="project-card">
+                <div class="project-card-header">
+                  <div>
+                    <p class="project-name">${project.name}</p>
+                    <p class="project-owner">Owner: ${project.owner}</p>
+                  </div>
+                  <span class="status-badge ${project.status.toLowerCase().replace(/\s+/g, '-')}">${project.status}</span>
+                </div>
+                <div class="project-details">
+                  <p class="project-activity"><strong>Recent activity:</strong> ${project.recentActivity}</p>
+                  <p class="project-priority"><strong>Priority:</strong> ${project.priority}</p>
+                </div>
+              </article>
+            `)
+            .join('');
+        } catch (error) {
+          document.getElementById('projects').innerHTML = '<p class="error-state">Unable to load project data.</p>';
+          console.error(error);
+        }
+      }
+
+      renderProjects();
+    </script>
+  </body>
+</html>
